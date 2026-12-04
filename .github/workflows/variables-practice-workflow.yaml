@@ -1,0 +1,14 @@
+name: Practice Variables
+on:
+  push:
+    branches:
+    - variables-practice
+  workflow_dispatch:
+jobs:
+  show-env:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Show Environment Variables
+      run: |
+        echo $CUSTOM_ORG_VARIABLE
+        echo ${{ env.CUSTOM_ORG_VARIABLE}}
