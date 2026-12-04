@@ -4,11 +4,14 @@ on:
     branches:
     - variables-practice
   workflow_dispatch:
+env:
+  CUSTOM_WORKFLOW_VARIABLE: "This is a workflow variable"
 jobs:
   show-env:
     runs-on: ubuntu-latest
     steps:
     - name: Show Environment Variables
       run: |
-        echo $CUSTOM_ORG_VARIABLE
+        echo CUSTOM_ORG_VARIABLE=$CUSTOM_ORG_VARIABLE
         echo ${{ vars.CUSTOM_ORG_VARIABLE}}
+        echo CUSTOM_WORKFLOW_VARIABLE=$CUSTOM_WORKFLOW_VARIABLE
