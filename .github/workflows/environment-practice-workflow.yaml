@@ -1,0 +1,21 @@
+name: Environment Practice
+on:
+  workflow_dispatch:
+  push:
+    branches:
+    - variables-practice
+    - unauthorized-branch
+jobs:
+  environment-less-job:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Show Environment Variables
+      run: |
+        echo MY_ENVIRONMENT_ENVIRONMENT_VARIABLE_KEY: ${{ env.MY_ENVIRONMENT_ENVIRONMENT_VARIABLE_KEY}}
+  environment-job:
+    runs-on: ubuntu-latest
+    environment: mycustomenvironment
+    steps:
+    - name: Show Environment Variables
+      run: |
+        echo MY_ENVIRONMENT_ENVIRONMENT_VARIABLE_KEY: ${{ env.MY_ENVIRONMENT_ENVIRONMENT_VARIABLE_KEY}}
