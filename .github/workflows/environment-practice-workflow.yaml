@@ -11,11 +11,11 @@ jobs:
     steps:
     - name: Show Environment Variables
       run: |
-        echo MY_ENVIRONMENT_ENVIRONMENT_VARIABLE_KEY: ${{ env.MY_ENVIRONMENT_ENVIRONMENT_VARIABLE_KEY}}
+        echo MY_ENVIRONMENT_ENVIRONMENT_VARIABLE_KEY: ${{ vars.MY_ENVIRONMENT_ENVIRONMENT_VARIABLE_KEY}}
   environment-job:
     runs-on: ubuntu-latest
     environment: mycustomenvironment
     steps:
     - name: Show Environment Variables
       run: |
-        echo MY_ENVIRONMENT_ENVIRONMENT_VARIABLE_KEY: ${{ env.MY_ENVIRONMENT_ENVIRONMENT_VARIABLE_KEY}}
+        echo MY_ENVIRONMENT_ENVIRONMENT_VARIABLE_KEY: ${{ vars.MY_ENVIRONMENT_ENVIRONMENT_VARIABLE_KEY}}

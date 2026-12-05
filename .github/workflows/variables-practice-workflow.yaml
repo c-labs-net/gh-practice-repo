@@ -1,8 +1,8 @@
 name: Practice Variables
 on:
-  push:
-    # branches:
-    # - variables-practice
+  # push:
+  # branches:
+  # - variables-practice
   workflow_dispatch:
 env:
   CUSTOM_WORKFLOW_VARIABLE: "This is a workflow variable"
