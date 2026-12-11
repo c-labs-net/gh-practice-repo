@@ -36,7 +36,18 @@ jobs:
         echo $GCP_PROJECT
         echo $GOOGLE_CLOUD_PROJECT
         echo $GOOGLE_APPLICATION_CREDENTIALS
-    - name: Run Gcloud
+    - name: Test Gcloud
       run: |
         gcloud config list
-        gcloud storage buckets list --format="values(NAME)"
+        gcloud storage buckets list --format="value(NAME)"
+        gcloud storage buckets create my-github-action-bucket --location=asia-southeast2
+    - name: Test access to GCS using Gcloud
+      id: test-gcs-access
+      run: |
+        echo This is created in GitHub Actions > my-github-action-bucket.txt
+        gcloud cp my-github-action-bucket.txt gs://my-github-action-bucket/my-github-action-bucket.txt
+    - name: Cleanup GCS Failure
+      if: failure() && steps.test-gcs-access.outcome == 'failure'
+      run: |
+        echo "Cleaning up GCS bucket"
+        gcloud storage buckets delete my-github-action-bucket --quiet
