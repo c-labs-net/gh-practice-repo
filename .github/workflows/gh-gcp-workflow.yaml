@@ -12,6 +12,8 @@ jobs:
     outputs:
       GCP_ACCESS_TOKEN: ${{ steps.get-access-token.outputs.GCP_ACCESS_TOKEN }}
     steps:
+    - name: Get Code
+      uses: actions/checkout@v7
     - name: Pre OIDC Token Check
       run: |
         echo $GCP_PROJECT
