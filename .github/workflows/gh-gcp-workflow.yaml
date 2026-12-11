@@ -39,11 +39,13 @@ jobs:
     - name: Test Gcloud
       run: |
         gcloud config list
+        gcloud auth activate-service-account --key-file=$GOOGLE_APPLICATION_CREDENTIALS
         gcloud storage buckets list --format="value(NAME)"
-        gcloud storage buckets create my-github-action-bucket --location=asia-southeast2
+
     - name: Test access to GCS using Gcloud
       id: test-gcs-access
       run: |
+        gcloud storage buckets create my-github-action-bucket --location=asia-southeast2
         echo This is created in GitHub Actions > my-github-action-bucket.txt
         gcloud cp my-github-action-bucket.txt gs://my-github-action-bucket/my-github-action-bucket.txt
     - name: Cleanup GCS Failure
