@@ -1,0 +1,31 @@
+name: GitHub to GCP Workflow
+on:
+  workflow_dispatch:
+  push:
+    branches:
+    - gh-gcp-workflows
+jobs:
+  get-oidc-token:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+    outputs:
+      GCP_ACCESS_TOKEN: ${{ steps.get-access-token.outputs.GCP_ACCESS_TOKEN }}
+    steps:
+    - name: Pre OIDC Token Check
+      run: |
+        echo $GCP_PROJECT
+        echo $GOOGLE_CLOUD_PROJECT
+        echo $GOOGLE_APPLICATION_CREDENTIALS
+    - name: Get OIDC Token
+      id: get-access-token
+      uses: google-github-actions/auth@v3
+      with:
+        project_id: 'c-gcp-project'
+        workload_identity_provider: 'projects/c-gcp-project/locations/global/workloadIdentityPools/c-lab-gh-identitypool/providers/my-github-oidc-provider'
+        service_account: 'c-lab-gh-sa@c-gcp-project.iam.gserviceaccount.com'
+    - name: Post OIDC Token Check
+      run: |
+        echo $GCP_PROJECT
+        echo $GOOGLE_CLOUD_PROJECT
+        echo $GOOGLE_APPLICATION_CREDENTIALS
