@@ -24,7 +24,7 @@ jobs:
       uses: google-github-actions/auth@v3
       with:
         project_id: 'c-gcp-project'
-        workload_identity_provider: 'projects/c-gcp-project/locations/global/workloadIdentityPools/c-lab-gh-identitypool/providers/my-github-oidc-provider'
+        workload_identity_provider: 'projects/568267632484/locations/global/workloadIdentityPools/c-lab-gh-identitypool/providers/my-github-oidc-provider'
         service_account: 'c-lab-gh-sa@c-gcp-project.iam.gserviceaccount.com'
     - name: Post OIDC Token Check
       run: |
