@@ -46,7 +46,7 @@ jobs:
       run: |
         gcloud storage buckets create gs://my-github-action-bucket --location=asia-southeast2
         echo This is created in GitHub Actions > my-github-action-bucket.txt
-        gcloud cp my-github-action-bucket.txt gs://my-github-action-bucket/my-github-action-bucket.txt
+        gcloud storage cp my-github-action-bucket.txt gs://my-github-action-bucket/my-github-action-bucket.txt
     - name: Cleanup GCS Failure
       if: failure() && steps.test-gcs-access.outcome == 'failure'
       run: |
