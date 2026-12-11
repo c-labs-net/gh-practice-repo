@@ -36,3 +36,7 @@ jobs:
         echo $GCP_PROJECT
         echo $GOOGLE_CLOUD_PROJECT
         echo $GOOGLE_APPLICATION_CREDENTIALS
+    - name: Run Gcloud
+      run: |
+        gcloud config list
+        gcloud buckets list --format="values(NAME)"
