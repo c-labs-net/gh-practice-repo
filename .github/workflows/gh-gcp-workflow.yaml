@@ -39,4 +39,4 @@ jobs:
     - name: Run Gcloud
       run: |
         gcloud config list
-        gcloud buckets list --format="values(NAME)"
+        gcloud storage buckets list --format="values(NAME)"
