@@ -44,11 +44,11 @@ jobs:
     - name: Test access to GCS using Gcloud
       id: test-gcs-access
       run: |
-        gcloud storage buckets create my-github-action-bucket --location=asia-southeast2
+        gcloud storage buckets create gs://my-github-action-bucket --location=asia-southeast2
         echo This is created in GitHub Actions > my-github-action-bucket.txt
         gcloud cp my-github-action-bucket.txt gs://my-github-action-bucket/my-github-action-bucket.txt
     - name: Cleanup GCS Failure
       if: failure() && steps.test-gcs-access.outcome == 'failure'
       run: |
         echo "Cleaning up GCS bucket"
-        gcloud storage buckets delete my-github-action-bucket --quiet
+        gcloud storage buckets delete gs://my-github-action-bucket --quiet
