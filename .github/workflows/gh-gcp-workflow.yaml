@@ -26,6 +26,11 @@ jobs:
         project_id: 'c-gcp-project'
         workload_identity_provider: 'projects/568267632484/locations/global/workloadIdentityPools/c-lab-gh-identitypool/providers/my-github-oidc-provider'
         service_account: 'c-lab-gh-sa@c-gcp-project.iam.gserviceaccount.com'
+    - name: Debug OIDC context
+      if: failure() && steps.get-access-token.outcome == 'failure'
+      run: |
+        echo "repository: ${{ github.repository }}"
+        echo "ref: ${{ github.ref }}"
     - name: Post OIDC Token Check
       run: |
         echo $GCP_PROJECT
