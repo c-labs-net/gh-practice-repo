@@ -40,7 +40,6 @@ jobs:
       run: |
         echo $CLOUDSDK_AUTH_CREDENTIAL_FILE_OVERRIDE
         gcloud config list
-        gcloud auth activate-service-account --key-file=$GOOGLE_APPLICATION_CREDENTIALS
 
     - name: Test access to GCS using Gcloud
       id: test-gcs-access
